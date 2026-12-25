@@ -174,7 +174,7 @@ function impact(s, p) {
 const DONE_OFF = -2.0, DONE_ZOOM = 1.25;
 let wordPts = null;
 function buildWord(word, max) {
-  const cw = 760, ch = 230, c = document.createElement('canvas'); c.width = cw; c.height = ch; const g = c.getContext('2d');
+  const cw = 1100, ch = 230, c = document.createElement('canvas'); c.width = cw; c.height = ch; const g = c.getContext('2d');
   g.font = 'italic 600 150px "Cormorant Garamond", Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff';
   const tw = g.measureText(word).width; g.fillText(word, cw / 2, ch / 2 + 8); g.strokeStyle = '#fff'; g.lineWidth = 4; g.strokeText(word, cw / 2, ch / 2 + 8);
   const d = g.getImageData(0, 0, cw, ch).data, pts = [];
@@ -197,7 +197,7 @@ function launchWord() {
   const { fwd, right } = camBasis();
   const C = new THREE.Vector3(0, 10.6, 0).addScaledVector(fwd, 4.5);
   const n = Math.min(wordPts.length, Math.floor(sparks.limit * 0.42));
-  const W_ = 6.4, o = tree.top.position;
+  const W_ = 7.4, o = tree.top.position;
   for (let i = 0; i < n; i++) {
     const [px, py] = wordPts[i];
     const a = Math.random() * 6.283, v = 3 + Math.random() * 4;
