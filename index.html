@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>С Новым годом!</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#10182D">
+<meta name="description" content="Маленькая новогодняя открытка">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310182D'/%3E%3Cpath d='M16 5l3 8h8l-6.5 5 2.5 8-7-4.8L9 26l2.5-8L5 13h8z' fill='%23E7BD80'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<noscript><style>#app{display:none}#fallback{display:block}</style></noscript>
+</head>
+<body data-state="loading">
+
+<div id="app">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div id="veil" aria-hidden="true"></div>
+
+  <main id="ui">
+    <section id="intro" aria-labelledby="introTitle">
+      <h1 id="introTitle"></h1>
+      <button id="startBtn" class="btn btn-gold" type="button"></button>
+    </section>
+
+    <div id="hud" aria-live="polite">
+      <div id="counter"><b id="cnt">0</b><span class="of">/5</span></div>
+      <div id="pips" aria-hidden="true"></div>
+      <p id="hint"></p>
+    </div>
+
+    <div id="card" role="dialog" aria-modal="false" aria-labelledby="wishText">
+      <div class="card-in">
+        <svg class="card-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.9 6.6 7.1.7-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.5l7.1-.7z"/></svg>
+        <p id="wishText"></p>
+        <button id="nextBtn" class="btn btn-gold" type="button"></button>
+      </div>
+    </div>
+
+    <section id="finale" aria-labelledby="finTitle">
+      <h2 id="finTitle"></h2>
+      <p id="finText"></p>
+      <p id="finSign"></p>
+      <div class="fin-actions">
+        <button id="viewBtn" class="btn btn-gold" type="button"></button>
+        <button id="againBtn" class="btn btn-ghost" type="button"></button>
+      </div>
+    </section>
+
+    <button id="reopen" class="btn btn-ghost btn-small" type="button"></button>
+  </main>
+</div>
+
+<!-- Запасная страница: показывается, если нет WebGL или не загрузился Three.js -->
+<div id="fallback" hidden>
+  <div class="fb-sky" aria-hidden="true"></div>
+  <article class="fb-wrap">
+    <h1 id="fbTitle"></h1>
+    <ol id="fbList"></ol>
+    <h2 id="fbFin"></h2>
+    <p id="fbText"></p>
+    <p id="fbSign"></p>
+  </article>
+</div>
+
+<script type="module">
+  import { WISHES as W } from './wishes.js';
+  // запасная страница наполняется из того же файла с текстами
+  const $ = (id) => document.getElementById(id);
+  $('fbTitle').textContent = W.intro.title;
+  W.wishes.forEach((t) => { const li = document.createElement('li'); li.textContent = t; $('fbList').appendChild(li); });
+  $('fbFin').textContent = W.finale.title; $('fbText').textContent = W.finale.text; $('fbSign').textContent = W.finale.sign;
+  window.__showFallback = (why) => {
+    if (why) console.warn('fallback:', why);
+    document.getElementById('app').style.display = 'none';
+    document.getElementById('fallback').hidden = false; document.body.dataset.state = 'fallback';
+  };
+  // 1) WebGL? 2) Three.js + сцена загрузились?
+  let gl = null;
+  try { const c = document.createElement('canvas'); gl = c.getContext('webgl2') || c.getContext('webgl'); } catch (e) {}
+  if (!gl) window.__showFallback('no webgl');
+  else import('./js/main.js').catch((e) => { console.error(e); window.__showFallback('load failed'); });
+</script>
+</body>
+</html>
